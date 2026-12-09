@@ -6,7 +6,7 @@
 /*   By: mojarone <mojarone@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:34:55 by mojarone          #+#    #+#             */
-/*   Updated: 2026/12/09 19:48:33 by mojarone         ###   ########.fr       */
+/*   Updated: 2026/12/09 20:30:05 by mojarone         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,23 +95,26 @@ char	*ft_strjoin(char *s1, char *s2)
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	unsigned int	len_s;
-	char			*substr;
-	unsigned int	i;
+	char	*substr;
+	size_t	i;
+	size_t	s_len;
 
-	len_s = ft_strlen(s);
 	if (!s)
 		return (NULL);
-	if (start >= len_s)
-		return ((char *)ft_calloc(1, sizeof(char)));
-	if ((len_s - start) < len)
-		len = len_s - start;
+	s_len = ft_strlen(s);
+	if (start >= s_len)
+		len = 0;
+	else if ((s_len - start) < len)
+		len = s_len - start;
 	substr = (char *)malloc(len + 1);
 	if (!substr)
 		return (NULL);
 	i = 0;
 	while (i < len)
-		substr[i++] = s[start++];
+	{
+		substr[i] = s[start + i];
+		i++;
+	}
 	substr[i] = '\0';
 	return (substr);
 }
