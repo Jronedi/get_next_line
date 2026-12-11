@@ -6,17 +6,15 @@
 /*   By: mojarone <mojarone@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:34:55 by mojarone          #+#    #+#             */
-/*   Updated: 2026/12/09 20:30:05 by mojarone         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:08:43 by mojarone         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
+#include "get_next_line.h"
 
-int	ft_strlen(char *str)
+int	ft_strlen(char const *str)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
 	if (!str)
@@ -54,7 +52,8 @@ void	*ft_calloc(size_t nmemb, size_t size)
 		return (malloc(0));
 	total = nmemb * size;
 	if (total / size != nmemb)
-		return (NULL : ptr = malloc(total));
+		return (NULL);
+	ptr = malloc(total);
 	if (!ptr)
 		return (NULL);
 	i = 0;
