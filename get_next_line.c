@@ -6,7 +6,7 @@
 /*   By: mojarone <mojarone@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 21:23:46 by mojarone          #+#    #+#             */
-/*   Updated: 2026/12/11 19:51:48 by mojarone         ###   ########.fr       */
+/*   Updated: 2026/12/19 19:05:15 by mojarone         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,8 @@ static char	*find_next_line(int fd, char *stash, char *buffer)
 
 static char	*get_line(char *stash, int *next_line_start)
 {
-	int	i;
+	int		i;
+	char	*res;
 
 	if (!stash[0])
 		return (NULL);
@@ -55,20 +56,28 @@ static char	*get_line(char *stash, int *next_line_start)
 	if (stash[i] == '\n')
 		i++;
 	*next_line_start = i;
-	return (ft_substr(stash, 0, i));
+	res = ft_substr(stash, 0, i);
+	if (!res)
+		return (NULL);
+	return (res);
 }
 
 static char	*get_rest(char *stash, int next_line_start)
 {
-	char	*rest;
-	int		len;
+	int	len;
+	int	i;
 
 	len = ft_strlen(stash) - next_line_start;
 	if (len <= 0)
 		return (free_buffer(stash, NULL));
-	rest = ft_substr(stash, next_line_start, len);
-	free(stash);
-	return (rest);
+	i = 0;
+	while (i < len)
+	{
+		stash[i] = stash[next_line_start + i];
+		i++;
+	}
+	stash[i] = '\0';
+	return (stash);
 }
 
 static void	*free_buffer(void *buffer, void *buffer2)
@@ -94,14 +103,17 @@ char	*get_next_line(int fd)
 	if (!stash)
 		return (NULL);
 	buffer = malloc(BUFFER_SIZE + 1);
+	if (!buffer)
+		return (NULL);
 	stash = find_next_line(fd, stash, buffer);
 	if (!stash)
 		return (NULL);
-	start = 0;
 	line = get_line(stash, &start);
 	if (!line)
+	{
 		stash = free_buffer(stash, NULL);
-	else
-		stash = get_rest(stash, start);
+		return (NULL);
+	}
+	stash = get_rest(stash, start);
 	return (line);
 }
