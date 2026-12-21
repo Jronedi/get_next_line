@@ -6,7 +6,7 @@
 /*   By: mojarone <mojarone@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 17:49:20 by mojarone          #+#    #+#             */
-/*   Updated: 2026/12/19 16:46:39 by mojarone         ###   ########.fr       */
+/*   Updated: 2026/12/21 15:30:42 by mojarone         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,13 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-int		ft_strlen(char const *str);
+long	ft_strlen(char const *str);
 char	*ft_strchr(char *str, int c);
 void	*ft_calloc(size_t nmemb, size_t size);
 char	*ft_strjoin(char *s1, char *s2);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 
-// main func 
+// main func
 char	*get_next_line(int fd);
 
 #endif

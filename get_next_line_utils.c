@@ -6,15 +6,15 @@
 /*   By: mojarone <mojarone@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:34:55 by mojarone          #+#    #+#             */
-/*   Updated: 2026/12/11 16:08:43 by mojarone         ###   ########.fr       */
+/*   Updated: 2026/12/21 15:28:49 by mojarone         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-int	ft_strlen(char const *str)
+long	ft_strlen(char const *str)
 {
-	size_t	i;
+	long	i;
 
 	i = 0;
 	if (!str)
@@ -26,7 +26,7 @@ int	ft_strlen(char const *str)
 
 char	*ft_strchr(char *str, int c)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
 	if (!str)
