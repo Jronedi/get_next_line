@@ -6,7 +6,7 @@
 /*   By: mojarone <mojarone@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 21:23:46 by mojarone          #+#    #+#             */
-/*   Updated: 2026/12/23 20:27:18 by mojarone         ###   ########.fr       */
+/*   Updated: 2026/12/29 18:23:54 by mojarone         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,8 +96,6 @@ char	*get_next_line(int fd)
 	if (!stash)
 		return (NULL);
 	buffer = malloc((size_t)BUFFER_SIZE + 1);
-	if (!buffer)
-		return (NULL);
 	stash = find_next_line(fd, stash, buffer);
 	if (!stash)
 		return (NULL);
@@ -105,7 +103,6 @@ char	*get_next_line(int fd)
 	if (!line)
 	{
 		stash = free_buffer(stash, NULL);
-		stash = NULL;
 		return (NULL);
 	}
 	stash = get_rest(stash, start);
