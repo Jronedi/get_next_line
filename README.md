@@ -81,9 +81,13 @@ One limitation: with a very small `BUFFER_SIZE` and a very long line, repeatedly
 ## Resources
 
 - `man 2 read`, `man 2 open`, `man 3 malloc`
-- [Static variables in C](https://en.cppreference.com/w/c/language/storage_duration)5
+- [Static variables in C](https://en.cppreference.com/w/c/language/storage_duration)
 - `youtube , google`
 
 ### AI usage
 
-AI was used to help me in README and to review the code.
+AI was used as a learning and review tool for the following:
+
+- **System calls:** understanding how `open()` and `read()` work, including file descriptors, return values and how the file offset advances between successive reads.
+- **Kernel internals:** understanding the relationship between a process, its file descriptor table, `struct file` (open file description) and the inode.
+- **Code review:** reviewing the implementation to identify potential errors, such as memory leaks and unchecked allocations.
